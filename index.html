@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimulaCrisis Bolivia</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">Simula<span>Crisis</span></div>
+  <div class="header-right">
+    <span class="tagline">Bolivia · Junio 2026</span>
+  </div>
+</header>
+
+<nav id="main-nav">
+  <button class="nav-btn active" onclick="showTab('inicio')"><i class="fa-solid fa-house"></i> Inicio</button>
+  <button class="nav-btn" onclick="showTab('escA')"><i class="fa-solid fa-gas-pump"></i> Carburantes</button>
+  <button class="nav-btn" onclick="showTab('escB')"><i class="fa-solid fa-basket-shopping"></i> Precios</button>
+  <button class="nav-btn" onclick="showTab('escC')"><i class="fa-solid fa-bus"></i> Transporte</button>
+  <button class="nav-btn" onclick="showTab('escD')"><i class="fa-solid fa-wallet"></i> Presupuesto</button>
+  <button class="nav-btn" onclick="showTab('escE')"><i class="fa-solid fa-triangle-exclamation"></i> Pánico</button>
+  <button class="nav-btn" onclick="showTab('casos')"><i class="fa-solid fa-flask"></i> Casos</button>
+  <button class="nav-btn" onclick="showTab('conclusiones')"><i class="fa-solid fa-book"></i> Conclusiones</button>
+</nav>
+
+<main>
+
+<!-- ========== INICIO ========== -->
+<section id="inicio" class="tab active">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="badge">Programación Web I · UMSA · 2026</span>
+      <h1>Simulador de<br><em>crisis de abastecimiento</em></h1>
+      <p>Herramienta educativa que modela el impacto real de la escasez de carburantes, el alza de precios, los bloqueos y el pánico colectivo en Bolivia. Datos basados en la realidad de junio 2026.</p>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-val">11h+</span><span class="hstat-label">espera en gasolineras</span></div>
+        <div class="hstat"><span class="hstat-val">41</span><span class="hstat-label">puntos de bloqueo activos</span></div>
+        <div class="hstat"><span class="hstat-val">Bs 3.300</span><span class="hstat-label">salario mínimo 2026</span></div>
+        <div class="hstat"><span class="hstat-val">+40%</span><span class="hstat-label">aumento promedio en precios</span></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="scenario-card" onclick="showTab('escA')">
+        <i class="fa-solid fa-gas-pump"></i>
+        <div>
+          <strong>Escenario A</strong>
+          <p>Reservas de carburante</p>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </div>
+      <div class="scenario-card" onclick="showTab('escB')">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <div>
+          <strong>Escenario B</strong>
+          <p>Precios de alimentos</p>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </div>
+      <div class="scenario-card" onclick="showTab('escC')">
+        <i class="fa-solid fa-bus"></i>
+        <div>
+          <strong>Escenario C</strong>
+          <p>Costo de transporte</p>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </div>
+      <div class="scenario-card" onclick="showTab('escD')">
+        <i class="fa-solid fa-wallet"></i>
+        <div>
+          <strong>Escenario D</strong>
+          <p>Presupuesto familiar</p>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </div>
+      <div class="scenario-card" onclick="showTab('escE')">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+          <strong>Escenario E</strong>
+          <p>Rumores y pánico</p>
+        </div>
+        <i class="fa-solid fa-arrow-right arrow"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick simulator -->
+  <div class="quick-sim">
+    <h2><i class="fa-solid fa-bolt"></i> Simulador rápido</h2>
+    <p class="quick-desc">Elige un problema y obtén un cálculo express al instante.</p>
+    <div class="quick-inputs">
+      <select id="quick-type" onchange="quickUpdate()">
+        <option value="carb">⛽ Carburante — ¿cuántos días dura mi reserva?</option>
+        <option value="precio">🛒 Precio — ¿cuánto más pago por el alza?</option>
+        <option value="panico">⚠️ Pánico — ¿cuándo se agota el stock?</option>
+      </select>
+      <div id="quick-fields"></div>
+      <button class="btn" onclick="calcQuick()"><i class="fa-solid fa-calculator"></i> Calcular express</button>
+    </div>
+    <div id="quick-result" class="quick-result hidden"></div>
+  </div>
+
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-info"></i>
+    <div>
+      <strong>Contexto real — Bolivia, junio 2026:</strong> 29 días de bloqueos dejaron escasez masiva de alimentos, combustible y medicamentos. La harina pasó de Bs 250 a Bs 480 por quintal. El diésel subió de Bs 2,85 a Bs 9,80 por litro tras el fin del subsidio.
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCENARIO A ========== -->
+<section id="escA" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-gas-pump"></i> Escenario A</span>
+    <h2>Simulador de abastecimiento de carburantes</h2>
+    <p>En La Paz, las filas superan las 11 horas. Con Bs 9,80/L de diésel (antes Bs 2,85), calcula cuántos días durará una reserva y cuándo llegará al nivel crítico.</p>
+  </div>
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>La producción nacional cayó un 62% en 10 años. <strong>9 de cada 10 litros de diésel</strong> que se consumen en Bolivia son importados. YPFB reconoció stock para solo 2-3 días en momentos críticos.</div>
+  </div>
+  <div class="sim-grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-sliders"></i> Parámetros</h3>
+      <label>Reserva inicial (litros)</label>
+      <input type="number" id="a-reserva" placeholder="ej. 10000" min="1">
+      <label>Consumo diario (litros/día)</label>
+      <input type="number" id="a-consumo" placeholder="ej. 1200" min="1">
+      <label>Reabastecimiento diario (litros/día)</label>
+      <input type="number" id="a-reabast" placeholder="ej. 300" min="0">
+      <label>Nivel crítico de reserva (litros)</label>
+      <input type="number" id="a-critico" placeholder="ej. 2000" min="0">
+      <div class="btn-row">
+        <button class="btn" onclick="calcA()"><i class="fa-solid fa-calculator"></i> Calcular</button>
+        <button class="btn btn-outline" onclick="limpiarA()">Limpiar</button>
+      </div>
+    </div>
+    <div id="a-results" class="results-col hidden">
+      <div class="metrics-row" id="a-metrics"></div>
+      <div id="a-msg" class="status-msg"></div>
+      <div id="a-consejo" class="consejo hidden"></div>
+      <div class="chart-wrap">
+        <canvas id="a-chart"></canvas>
+      </div>
+      <div class="table-wrap">
+        <table class="result-table">
+          <thead><tr><th>Día</th><th>Reserva (L)</th><th>Estado</th></tr></thead>
+          <tbody id="a-tabla"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCENARIO B ========== -->
+<section id="escB" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-basket-shopping"></i> Escenario B</span>
+    <h2>Simulador de precios de alimentos</h2>
+    <p>Compara lo que pagabas antes con lo que pagas hoy. Agrega los productos que consume tu familia.</p>
+  </div>
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>La harina <strong>se duplicó</strong> de precio. El aceite pasó de Bs 18-22 a Bs 30. El pan de batalla subió de Bs 0,50 a Bs 0,80. El pollo se vende al doble de su valor habitual en mercados locales.</div>
+  </div>
+  <div class="card">
+    <h3><i class="fa-solid fa-list"></i> Lista de productos</h3>
+    <div class="prod-header">
+      <span>Producto</span><span>Precio ant. (Bs)</span><span>Precio act. (Bs)</span><span>Cant./mes</span><span></span>
+    </div>
+    <div id="b-productos"></div>
+    <button class="btn-add" onclick="addProd()"><i class="fa-solid fa-plus"></i> Agregar producto</button>
+    <div class="btn-row" style="margin-top:1.25rem">
+      <button class="btn" onclick="calcB()"><i class="fa-solid fa-calculator"></i> Calcular gasto</button>
+      <button class="btn btn-outline" onclick="limpiarB()">Limpiar</button>
+    </div>
+  </div>
+  <div id="b-results" class="hidden" style="margin-top:1.5rem">
+    <div class="metrics-row" id="b-metrics"></div>
+    <div id="b-msg" class="status-msg" style="margin-top:1rem"></div>
+    <div id="b-consejo" class="consejo hidden"></div>
+    <div class="chart-wrap" style="margin-top:1.5rem">
+      <canvas id="b-chart"></canvas>
+    </div>
+    <div class="table-wrap" style="margin-top:1rem">
+      <table class="result-table">
+        <thead><tr><th>Producto</th><th>Ant. (Bs)</th><th>Act. (Bs)</th><th>Aumento %</th><th>Diferencia/mes</th></tr></thead>
+        <tbody id="b-tabla"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCENARIO C ========== -->
+<section id="escC" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-bus"></i> Escenario C</span>
+    <h2>Simulador de costo de transporte</h2>
+    <p>Los bloqueos obligan a rutas más largas. Calcula cuánto más gasta tu familia por los desvíos y el alza de pasajes.</p>
+  </div>
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div><strong>41 puntos de bloqueo activos</strong> en 7 departamentos (16 en La Paz). El pasaje de micro subió de Bs 2,40 a Bs 3,50. Los trufis cobran hasta Bs 6 en rutas largas.</div>
+  </div>
+  <div class="sim-grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-sliders"></i> Parámetros</h3>
+      <label>Distancia normal (km)</label>
+      <input type="number" id="c-dist-norm" placeholder="ej. 10" min="0.1" step="0.1">
+      <label>Distancia con desvío/bloqueo (km)</label>
+      <input type="number" id="c-dist-desv" placeholder="ej. 16" min="0.1" step="0.1">
+      <label>Costo por kilómetro (Bs)</label>
+      <input type="number" id="c-costo-km" placeholder="ej. 2" min="0.1" step="0.1">
+      <label>Viajes por semana</label>
+      <input type="number" id="c-viajes" placeholder="ej. 5" min="1">
+      <div class="btn-row">
+        <button class="btn" onclick="calcC()"><i class="fa-solid fa-calculator"></i> Calcular</button>
+        <button class="btn btn-outline" onclick="limpiarC()">Limpiar</button>
+      </div>
+    </div>
+    <div id="c-results" class="results-col hidden">
+      <div class="metrics-row" id="c-metrics"></div>
+      <div id="c-msg" class="status-msg"></div>
+      <div id="c-consejo" class="consejo hidden"></div>
+      <div class="chart-wrap">
+        <canvas id="c-chart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCENARIO D ========== -->
+<section id="escD" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-wallet"></i> Escenario D</span>
+    <h2>Simulador de presupuesto familiar</h2>
+    <p>Ingresa el presupuesto de tu familia y ajusta las cantidades de productos básicos. El simulador te dirá si alcanza o cuánto falta.</p>
+  </div>
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>El salario mínimo en Bolivia es <strong>Bs 3.300</strong> (2026). Con los precios actuales, una familia de 4 personas necesita entre Bs 2.800 y Bs 3.800 solo en alimentos básicos al mes.</div>
+  </div>
+  <div class="sim-grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-sliders"></i> Presupuesto y productos</h3>
+      <label>Presupuesto familiar mensual (Bs)</label>
+      <input type="number" id="d-presup" placeholder="ej. 3300" min="1">
+      <div style="margin-top:1.25rem">
+        <div class="prod-header-d">
+          <span>Producto</span><span>Precio (Bs)</span><span>Cantidad</span>
+        </div>
+        <div id="d-lista"></div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem">
+        <button class="btn" onclick="calcD()"><i class="fa-solid fa-calculator"></i> Calcular</button>
+        <button class="btn btn-outline" onclick="resetD()">Resetear</button>
+      </div>
+    </div>
+    <div id="d-results" class="results-col hidden">
+      <div class="metrics-row" id="d-metrics"></div>
+      <div id="d-msg" class="status-msg"></div>
+      <div id="d-consejo" class="consejo hidden"></div>
+      <div class="chart-wrap">
+        <canvas id="d-chart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCENARIO E ========== -->
+<section id="escE" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-triangle-exclamation"></i> Escenario E</span>
+    <h2>Simulador de rumores y compras por pánico</h2>
+    <p>Un rumor puede vaciar una tienda en horas. Simula cómo la demanda por pánico agota el stock disponible.</p>
+  </div>
+  <div class="context-banner">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>En La Paz, <strong>aceite, huevo, arroz y azúcar</strong> son los productos con mayor historial de compras por pánico. Personas abarrotan tiendas ante rumores de desabastecimiento, acelerando la escasez real.</div>
+  </div>
+  <div class="sim-grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-sliders"></i> Parámetros</h3>
+      <label>Demanda normal (unidades/día)</label>
+      <input type="number" id="e-demanda" placeholder="ej. 100" min="1">
+      <label>Porcentaje de aumento por rumor (%)</label>
+      <input type="number" id="e-porc" placeholder="ej. 40" min="0">
+      <label>Stock disponible (unidades)</label>
+      <input type="number" id="e-stock" placeholder="ej. 120" min="1">
+      <label>Número de familias afectadas</label>
+      <input type="number" id="e-familias" placeholder="ej. 50" min="1">
+      <div class="btn-row">
+        <button class="btn" onclick="calcE()"><i class="fa-solid fa-calculator"></i> Calcular</button>
+        <button class="btn btn-outline" onclick="limpiarE()">Limpiar</button>
+      </div>
+    </div>
+    <div id="e-results" class="results-col hidden">
+      <div class="metrics-row" id="e-metrics"></div>
+      <div id="e-msg" class="status-msg"></div>
+      <div id="e-consejo" class="consejo hidden"></div>
+      <div class="chart-wrap">
+        <canvas id="e-chart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CASOS ========== -->
+<section id="casos" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-flask"></i> Casos de estudio</span>
+    <h2>Datos reales para verificar el simulador</h2>
+    <p>Cada caso está basado en situaciones documentadas en Bolivia 2024–2026. Haz clic para cargar los datos automáticamente.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-icon"><i class="fa-solid fa-gas-pump"></i></div>
+    <div class="case-body">
+      <div class="case-tag">Escenario A · Carburantes</div>
+      <h3>Estación de servicio en La Paz — crisis de octubre 2025</h3>
+      <p>En octubre 2025, siete gobernadores declararon emergencia. YPFB reconoció stock para 2-3 días. Una estación típica en La Paz tenía ~10,000 litros para atender 800+ vehículos diarios.</p>
+      <div class="case-data">
+        <span><strong>Reserva:</strong> 10,000 L</span>
+        <span><strong>Consumo:</strong> 1,200 L/día</span>
+        <span><strong>Reabast.:</strong> 300 L/día</span>
+        <span><strong>Nivel crítico:</strong> 2,000 L</span>
+      </div>
+      <div class="case-expected">
+        <i class="fa-solid fa-circle-check"></i> Resultado esperado: la reserva llega al nivel crítico en aproximadamente 8-9 días. Sin reabastecimiento adicional se agota en ~11 días.
+      </div>
+    </div>
+    <button class="btn-case" onclick="loadCaseA(10000,1200,300,2000)"><i class="fa-solid fa-play"></i> Cargar caso</button>
+  </div>
+
+  <div class="case-card">
+    <div class="case-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+    <div class="case-body">
+      <div class="case-tag">Escenario B · Precios</div>
+      <h3>Canasta básica en mercados de La Paz — 2024 vs 2026</h3>
+      <p>Tres productos clave de la canasta familiar boliviana con incrementos verificados en mercados de La Paz. El aceite tuvo el mayor aumento porcentual.</p>
+      <div class="case-data">
+        <span><strong>Arroz:</strong> Bs 8 → Bs 13/kg (×10u)</span>
+        <span><strong>Papa:</strong> Bs 7 → Bs 10/kg (×8u)</span>
+        <span><strong>Aceite:</strong> Bs 18 → Bs 28/L (×4u)</span>
+      </div>
+      <div class="case-expected">
+        <i class="fa-solid fa-circle-check"></i> Resultado esperado: gasto anterior ~Bs 242/mes, gasto actual ~Bs 282/mes. Diferencia: +Bs 130 mensuales (+30%).
+      </div>
+    </div>
+    <button class="btn-case" onclick="loadCaseB()"><i class="fa-solid fa-play"></i> Cargar caso</button>
+  </div>
+
+  <div class="case-card">
+    <div class="case-icon"><i class="fa-solid fa-bus"></i></div>
+    <div class="case-body">
+      <div class="case-tag">Escenario C · Transporte</div>
+      <h3>Desvío por bloqueo en ruta La Paz–El Alto</h3>
+      <p>Los 41 puntos de bloqueo activos obligan a rutas alternativas. Un trabajador que recorre 10 km normalmente puede terminar recorriendo 16+ km por desvíos, multiplicando su gasto semanal.</p>
+      <div class="case-data">
+        <span><strong>Dist. normal:</strong> 10 km</span>
+        <span><strong>Dist. desvío:</strong> 16 km</span>
+        <span><strong>Costo/km:</strong> Bs 2</span>
+        <span><strong>Viajes/semana:</strong> 5</span>
+      </div>
+      <div class="case-expected">
+        <i class="fa-solid fa-circle-check"></i> Resultado esperado: gasto adicional de Bs 60/semana → Bs 240/mes extra por el bloqueo.
+      </div>
+    </div>
+    <button class="btn-case" onclick="loadCaseC(10,16,2,5)"><i class="fa-solid fa-play"></i> Cargar caso</button>
+  </div>
+
+  <div class="case-card">
+    <div class="case-icon"><i class="fa-solid fa-wallet"></i></div>
+    <div class="case-body">
+      <div class="case-tag">Escenario D · Presupuesto familiar</div>
+      <h3>Familia de 4 con salario mínimo en La Paz</h3>
+      <p>Una familia típica con el salario mínimo de Bs 3,300 intenta cubrir su canasta básica mensual con precios de junio 2026. La situación refleja la realidad de miles de familias bolivianas.</p>
+      <div class="case-data">
+        <span><strong>Presupuesto:</strong> Bs 3,300</span>
+        <span><strong>Productos:</strong> canasta básica 2026</span>
+      </div>
+      <div class="case-expected">
+        <i class="fa-solid fa-circle-check"></i> Resultado esperado: el presupuesto no alcanza o queda muy ajustado, evidenciando la pérdida del poder adquisitivo.
+      </div>
+    </div>
+    <button class="btn-case" onclick="loadCaseD()"><i class="fa-solid fa-play"></i> Cargar caso</button>
+  </div>
+
+  <div class="case-card">
+    <div class="case-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <div class="case-body">
+      <div class="case-tag">Escenario E · Pánico</div>
+      <h3>Rumor de escasez de aceite en mercado de La Paz</h3>
+      <p>En 2025 circularon rumores de que "no habría más aceite". En pocas horas las tiendas se vaciaron. Con una demanda normal de 100 unidades/día y un stock de apenas 120, un pánico del 40% agota todo en el día.</p>
+      <div class="case-data">
+        <span><strong>Demanda normal:</strong> 100 u/día</span>
+        <span><strong>Aumento pánico:</strong> 40%</span>
+        <span><strong>Stock:</strong> 120 u</span>
+        <span><strong>Familias:</strong> 50</span>
+      </div>
+      <div class="case-expected">
+        <i class="fa-solid fa-circle-check"></i> Resultado esperado: demanda con pánico = 140 u/día. Stock agotado el mismo día. Sin pánico duraría 1 día igualmente — evidenciando el desabastecimiento estructural.
+      </div>
+    </div>
+    <button class="btn-case" onclick="loadCaseE(100,40,120,50)"><i class="fa-solid fa-play"></i> Cargar caso</button>
+  </div>
+</section>
+
+<!-- ========== CONCLUSIONES ========== -->
+<section id="conclusiones" class="tab">
+  <div class="section-header">
+    <span class="badge"><i class="fa-solid fa-book"></i> Conclusiones</span>
+    <h2>Lo que aprendimos</h2>
+  </div>
+  <div class="conc-grid">
+    <div class="card">
+      <h3><i class="fa-solid fa-calculator"></i> Sobre el simulador</h3>
+      <p>Modelos matemáticos simples —suma, resta, porcentajes— pueden representar fenómenos económicos reales con alta fidelidad. La clave no es la complejidad del modelo, sino la calidad de los datos de entrada.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-earth-americas"></i> Sobre Bolivia 2026</h3>
+      <p>La simulación evidencia que incluso un 40% de aumento en la demanda puede vaciar el stock disponible en horas. Con reservas de combustible para solo 2-3 días, la crisis no es coyuntural sino estructural.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-code"></i> Habilidades aplicadas</h3>
+      <p>HTML5 semántico, CSS3 responsivo con media queries, manipulación del DOM, validación de formularios, generación dinámica de tablas, gráficos con Chart.js y eventos JavaScript en tiempo real.</p>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-square-root-variable"></i> Modelos matemáticos</h3>
+      <p><strong>Reserva:</strong> R<sub>n</sub> = R<sub>n-1</sub> + reabast − consumo<br>
+      <strong>Precio:</strong> % = ((P<sub>act</sub> − P<sub>ant</sub>) / P<sub>ant</sub>) × 100<br>
+      <strong>Pánico:</strong> D<sub>pánico</sub> = D<sub>normal</sub> × (1 + % / 100)<br>
+      <strong>Transporte:</strong> Costo extra = (d<sub>desvío</sub> − d<sub>normal</sub>) × costo/km</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Simula<span>Crisis</span></div>
+      <div class="footer-info">
+        <p><strong>Mauricio Alejandro Flores Tapia</strong> · CI: 9895196</p>
+        <p>Programación Web I · UMSA · Desafío Final 2026</p>
+      </div>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
